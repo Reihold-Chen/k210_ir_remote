@@ -24,10 +24,10 @@ print(rx)
 
 
 #需要修改的地方
-wifiName = "ReiholdAP"                   #wifi 名称，不支持5G wifi
-wifiPassword = "13172740961."       #wifi 密码
-clientID = "cbf10a41475b46db9053a026db09b3f5"            # Client ID ，密钥，巴法云控制台获取
-myTopic='k210irremote'                     # 需要订阅的主题值，巴法MQTT控制台创建
+wifiName = "*******"                   #wifi 名称，不支持5G wifi
+wifiPassword = "**********"       #wifi 密码
+clientID = "***************"   # Client ID ，密钥，巴法云控制台获取
+myTopic='************'                     # 需要订阅的主题值，巴法MQTT控制台创建
 
 #默认设置
 serverIP = 'bemfa.com'    # mqtt 服务器地址
@@ -40,30 +40,30 @@ class maix_asr(asr):
             "dong", "she", "xing", "zhuang", "ru", "hai", "tun", "zhi", "tou", "you", "ling", "pao",\
             "hao", "le", "zha", "zen", "me", "zheng", "cai", "ya", "shu", "tuo", "qu", "fu", "guang",\
             "bang", "zi", "chong", "shui", "cuan", "ke", "shei", "wan", "hou", "zhao", "jian", "zuo", "cu",\
-                 "hei", "yu", "ce", "ming", "dui", "cheng", "men", "wo", "bei", "dai", "zhe", "hu", "jiao", 
-                 "pang", "ji", "lao", "nong", "kang", "yuan", "chao", "hui", "xiang", "bing", "qi", "chang", 
+                 "hei", "yu", "ce", "ming", "dui", "cheng", "men", "wo", "bei", "dai", "zhe", "hu", "jiao",
+                 "pang", "ji", "lao", "nong", "kang", "yuan", "chao", "hui", "xiang", "bing", "qi", "chang",
                  "nian", "jia", "tu", "bi", "pin", "xi", "zou", "chu", "cun", "wang", "na", "ge", "an", "ning",
-                  "tian", "xiao", "zhong", "shen", "nan", "er", "ri", "zhu", "xin", "wai", "luo", "gang", "qing", 
-                  "xun", "te", "cong", "gan", "lai", "he", "dan", "wei", "die", "kai", "ci", "gu", "neng", "ba", 
-                  "bao", "xue", "shuai", "dou", "cao", "mao", "bo", "zhou", "lie", "qie", "ju", "chuan", "guo", 
+                  "tian", "xiao", "zhong", "shen", "nan", "er", "ri", "zhu", "xin", "wai", "luo", "gang", "qing",
+                  "xun", "te", "cong", "gan", "lai", "he", "dan", "wei", "die", "kai", "ci", "gu", "neng", "ba",
+                  "bao", "xue", "shuai", "dou", "cao", "mao", "bo", "zhou", "lie", "qie", "ju", "chuan", "guo",
                   "lan", "ni", "tang", "ban", "su", "quan", "huan", "ying", "a", "min", "meng", "wu", "tai",
                    "hua", "xie", "pai", "huang", "gua", "jiang", "pian", "ma", "jie", "wa", "san", "ka",
                     "zong", "nv", "gao", "ye", "biao", "bie", "zui", "ren", "jun", "duo", "ze", "tan",
                      "mu", "gui", "qiu", "bai", "sang", "jiu", "yin", "huai", "rang", "zan", "shuo", "sha", "ben",
-            "yun", "la", "cuo", "hang", "ha", "tuan", "gong", "shan", "ai", "kou", "zhen", "qiong", 
+            "yun", "la", "cuo", "hang", "ha", "tuan", "gong", "shan", "ai", "kou", "zhen", "qiong",
             "ding", "dang", "que", "weng", "qian", "feng", "jue", "zhuan", "ceng", "zu", "bian", "nei",
-             "sheng", "chan", "zao", "fang", "qin", "e", "lian", "fa", "lu", "sun", "xu", "deng", 
-             "guan", "shou", "mo", "zhan", "po", "pi", "gun", "shuang", "qiang", "kao", "hong", 
+             "sheng", "chan", "zao", "fang", "qin", "e", "lian", "fa", "lu", "sun", "xu", "deng",
+             "guan", "shou", "mo", "zhan", "po", "pi", "gun", "shuang", "qiang", "kao", "hong",
              "kan", "dian", "kong", "pei", "tong", "ting", "zang", "kuang", "reng", "ti", "pan",
               "heng", "chi", "lun", "kun", "han", "lei", "zuan", "man", "sen", "duan", "leng",
                "sui", "gai", "ga", "fou", "kuo", "ou", "suo", "sou", "nu", "du", "mian", "chou",
-                "hen", "kua", "shao", "rou", "xuan", "can", "sai", "dun", "niao", "chui", 
-                "chen", "hun", "peng", "fen", "cang", "gen", "shua", "chuo", "shun", "cha", 
-                "gou", "mai", "liu", "diao", "tao", "niu", "mi", "chai", "long", "guai", "xiong", 
-                "mou", "rong", "ku", "song", "che", "sao", "piao", "pu", "tui", "lang", "chuang", 
+                "hen", "kua", "shao", "rou", "xuan", "can", "sai", "dun", "niao", "chui",
+                "chen", "hun", "peng", "fen", "cang", "gen", "shua", "chuo", "shun", "cha",
+                "gou", "mai", "liu", "diao", "tao", "niu", "mi", "chai", "long", "guai", "xiong",
+                "mou", "rong", "ku", "song", "che", "sao", "piao", "pu", "tui", "lang", "chuang",
                 "keng", "liao", "miao", "zhui", "nai", "lou", "bin", "juan", "zhua", "run", "zeng",
-                 "ao", "re", "pa", "qun", "lia", "cou", "tie", "zhai", "kuan", "kui", "cui", "mie", 
-                 "fei", "tiao", "nuo", "gei", "ca", "zhun", "nie", "mang", "zhuo", "pen", "zun", "niang", 
+                 "ao", "re", "pa", "qun", "lia", "cou", "tie", "zhai", "kuan", "kui", "cui", "mie",
+                 "fei", "tiao", "nuo", "gei", "ca", "zhun", "nie", "mang", "zhuo", "pen", "zun", "niang",
                  "suan", "nao", "ruan", "qiao", "fo", "rui", "rao", "ruo", "zei", "en", "za", "diu",
                  "nve", "sa", "nin", "shai", "nen", "ken", "chuai", "shuan", "beng", "ne", "lve", "qia",
                   "jiong", "pie", "seng", "nuan", "nang", "miu", "pou", "cen", "dia", "o", "zhuai", "yo",
@@ -120,17 +120,22 @@ def connect_and_subscribe():
   addr = addr_info[0][-1]
   client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)   # 创建TCP的套接字,也可以不给定参数。默认为TCP通讯方式
   client.connect(addr)                                 # 设置要连接的服务器端的IP和端口,并连接
+  print('set socket delay')
+  client.settimeout(1) # 设置1s的超时
+  print('finish socket delay setting')
   substr = 'cmd=1&uid='+clientID+'&topic='+myTopic+'\r\n'
   client.send(substr.encode("utf-8"))
   print("Connected to %s" % serverIP)
   return client
 
 #心跳 #TODO
-def Ping(self):
+def Ping(timer):
     # 发送心跳
     try:
+        print("send alive, ping!")
         keeplive = 'ping\r\n'
-        client.send(keeplive.encode("utf-8"))
+        timer.callback_arg().send(keeplive.encode("utf-8"))
+        #client.send(keeplive.encode("utf-8"))
     except:
         restart_and_reconnect()
 
@@ -143,7 +148,7 @@ def restart_and_reconnect():
 
 def on_timer(timer):
     #print("time up:",timer)
-    # print("param:",timer.callback_arg())
+    print("param:",timer.callback_arg())
     timer.callback_arg().state()
 
 
@@ -155,27 +160,28 @@ try:
     try:
         client = connect_and_subscribe()
     except OSError as e:
+        print(e)
         restart_and_reconnect()
 
     # 与巴法云的ping连接, 保持心跳连接, 配置周期回调
-    #tim2 = Timer(Timer.TIMER0, Timer.CHANNEL1, mode=Timer.MODE_PERIODIC, period=10000, callback=Ping )
-    #tim2.start()
-
+    tim2 = Timer(Timer.TIMER2, Timer.CHANNEL0, mode=Timer.MODE_PERIODIC,
+                period=10000, callback=Ping, arg = client)
+    tim2.start()
     # default: maix dock / maix duino set shift=0
     t = maix_asr(0x500000, I2S.DEVICE_0, 3, shift=0)  # maix bit set shift=1
-    tim = Timer(Timer.TIMER2, Timer.CHANNEL0,
-                mode=Timer.MODE_PERIODIC, period=64, callback=on_timer, arg=t)
+    tim = Timer(Timer.TIMER0, Timer.CHANNEL0,
+                mode=Timer.MODE_PERIODIC, period=10000, callback=on_timer, arg=t)
 
     t.config({
         'da-kai': 0.3,
-        'guan-bi': 0.3,
+        'guan-bi': 0.3
     })
 
     print(t.get())
 
     while True:
         # time.sleep(1)
-        tmp = t.recognize()            
+        tmp = t.recognize()
         print(tmp)
         if tmp != None:
             # print(tmp)
@@ -183,29 +189,34 @@ try:
             print(list(tmp.keys())[0])
             tim.stop()
             t.stop()
+            tim2.stop()
+
             if list(tmp.keys())[0] == "guan-bi":
                 print("guanbi")
                 my_lib.ir_send_gree_off()
             if list(tmp.keys())[0] == "da-kai":
                 print("dakai")
                 my_lib.ir_send_gree()
+            tim.restart()
+            tim2.restart()
+            t.run()
+        print("--------socket 接收中-------")
 
-        data = client.recv(128)                         # 从服务器端套接字中读取字节数据
+        data = client.recv(128)    # 从服务器端套接字中读取字节数据, 超时等待1s
+        #data = poller.poll(1000)  # time in milliseconds
         if(len(data) != 0):                             # 如果接收数据为0字节时,关闭套接字
             data=data.decode('utf-8')
             print(data.strip())                         # 去掉尾部回车换行符，并打印接收到的字符
-        
-        # 录音设备开始录音
-        tim.restart()
-        t.run()
+        print("-------socket 接收结束-------")
+
 
 except Exception as e:  # 如果出错就重新启动
     print(e)
-    print('or Failed to connect to  broker. Reconnecting...')
     restart_and_reconnect()
 
 finally:
     tim.stop()
     tim2.stop()
+    client.close()
     t.__del__()
     del t
