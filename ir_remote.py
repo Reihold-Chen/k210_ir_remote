@@ -24,10 +24,10 @@ print(rx)
 
 
 #需要修改的地方
-wifiName = "*******"                   #wifi 名称，不支持5G wifi
-wifiPassword = "**********"       #wifi 密码
-clientID = "***************"   # Client ID ，密钥，巴法云控制台获取
-myTopic='************'                     # 需要订阅的主题值，巴法MQTT控制台创建
+wifiName = "ReiholdAP"                   #wifi 名称，不支持5G wifi
+wifiPassword = "13172740961."       #wifi 密码
+clientID = "cbf10a41475b46db9053a026db09b3f5"   # Client ID ，密钥，巴法云控制台获取
+myTopic='k210irremote'                     # 需要订阅的主题值，巴法MQTT控制台创建
 
 #默认设置
 serverIP = 'bemfa.com'    # mqtt 服务器地址
@@ -121,23 +121,33 @@ def connect_and_subscribe():
   client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)   # 创建TCP的套接字,也可以不给定参数。默认为TCP通讯方式
   client.connect(addr)                                 # 设置要连接的服务器端的IP和端口,并连接
   print('set socket delay')
-  client.settimeout(1) # 设置1s的超时
+  client.settimeout(10) # 设置1s的超时
   print('finish socket delay setting')
   substr = 'cmd=1&uid='+clientID+'&topic='+myTopic+'\r\n'
   client.send(substr.encode("utf-8"))
   print("Connected to %s" % serverIP)
+  client.settimeout(0)
   return client
 
 #心跳 #TODO
 def Ping(timer):
     # 发送心跳
+    print("debug 5")
+    timer.callback_arg().settimeout(10) # 设置1s的超时
+
     try:
         print("send alive, ping!")
         keeplive = 'ping\r\n'
+        print("debug 8")
         timer.callback_arg().send(keeplive.encode("utf-8"))
+        print("debug 9")
         #client.send(keeplive.encode("utf-8"))
+        timer.callback_arg().settimeout(0) # 设置1s的超时
     except:
+        print("err ping exception 2")
         restart_and_reconnect()
+    print("debug 6")
+
 
 # 重新连接  #TODO
 def restart_and_reconnect():
@@ -147,9 +157,12 @@ def restart_and_reconnect():
 
 
 def on_timer(timer):
+    print("debug 6")
     #print("time up:",timer)
     print("param:",timer.callback_arg())
     timer.callback_arg().state()
+    print("debug 7")
+
 
 
 try:
@@ -160,10 +173,12 @@ try:
     try:
         client = connect_and_subscribe()
     except OSError as e:
+        print('client init except 3')
         print(e)
         restart_and_reconnect()
-
+    print("debug 1")
     # 与巴法云的ping连接, 保持心跳连接, 配置周期回调
+
     tim2 = Timer(Timer.TIMER2, Timer.CHANNEL0, mode=Timer.MODE_PERIODIC,
                 period=10000, callback=Ping, arg = client)
     tim2.start()
@@ -176,7 +191,7 @@ try:
         'da-kai': 0.3,
         'guan-bi': 0.3
     })
-
+    print("debug 2")
     print(t.get())
 
     while True:
@@ -200,23 +215,23 @@ try:
             tim.restart()
             tim2.restart()
             t.run()
-        print("--------socket 接收中-------")
+        #print("--------socket 接收中-------")
+        print("debug 3")
 
-        data = client.recv(128)    # 从服务器端套接字中读取字节数据, 超时等待1s
+        data = client.recv(64)    # 从服务器端套接字中读取字节数据, 超时等待1s
+        print("debug 4")
+
         #data = poller.poll(1000)  # time in milliseconds
         if(len(data) != 0):                             # 如果接收数据为0字节时,关闭套接字
             data=data.decode('utf-8')
             print(data.strip())                         # 去掉尾部回车换行符，并打印接收到的字符
-        print("-------socket 接收结束-------")
+        #print("-------socket 接收结束-------")
 
 
 except Exception as e:  # 如果出错就重新启动
-    print(e)
-    restart_and_reconnect()
+    print('except 1')
+    print(type(e))
+    print(e.args[0])
 
-finally:
-    tim.stop()
-    tim2.stop()
-    client.close()
-    t.__del__()
-    del t
+
+
