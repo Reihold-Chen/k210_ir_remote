@@ -24,10 +24,10 @@ print(rx)
 
 
 #需要修改的地方
-wifiName = "ReiholdAP"                   #wifi 名称，不支持5G wifi
-wifiPassword = "13172740961."       #wifi 密码
-clientID = "cbf10a41475b46db9053a026db09b3f5"   # Client ID ，密钥，巴法云控制台获取
-myTopic='k210irremote'                     # 需要订阅的主题值，巴法MQTT控制台创建
+wifiName = "*******"                   #wifi 名称，不支持5G wifi
+wifiPassword = "*****"       #wifi 密码
+clientID = "********"   # Client ID ，密钥，巴法云控制台获取
+myTopic='*********'                     # 需要订阅的主题值，巴法MQTT控制台创建
 
 #默认设置
 serverIP = 'bemfa.com'    # mqtt 服务器地址
